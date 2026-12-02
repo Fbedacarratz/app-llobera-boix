@@ -125,7 +125,7 @@ async function dwgADxf(bytes) {
   if (!ldw) {
     send('estado', {txt: 'Cargando el lector de DWG…', p: 3});
     const mod = await import(LDW + 'dist/libredwg-web.js');
-    ldw = {mod, L: await mod.LibreDwg.create(LDW + 'wasm/')};
+    ldw = {mod, L: await mod.LibreDwg.create(LDW + 'wasm')};
   }
   const W = ldw.L.wasmInstance || ldw.L.wasm || ldw.L.module;
   send('estado', {txt: 'Convirtiendo el DWG…', p: 4});
