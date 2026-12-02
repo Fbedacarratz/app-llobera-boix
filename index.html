@@ -175,6 +175,12 @@ main{margin-left:var(--side);padding:28px 34px 60px;max-width:1300px}
 .busca-l .op:hover{background:var(--g8)}
 .busca-l .op.nuevo{color:var(--blue);font-weight:700}
 .busca-l .op.vacio{color:var(--g3);cursor:default}
+.busca-l{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (max-width:900px){.busca-l .op{padding:13px 14px;font-size:14px}}
+.dc-total{display:flex;gap:8px;align-items:center}
+.dc-total input{flex:1;min-width:0}
+.dc-total .btn{white-space:nowrap}
+.dc-total .x{border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--muted);font-size:18px;cursor:pointer;height:38px;width:38px;flex:none}
 .ck{display:grid;grid-template-columns:24px 1fr 34px;align-items:center;gap:8px;background:var(--g8);border-radius:10px;padding:4px 6px 4px 10px}
 .ck input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);margin:0;padding:0}
 .ck .ck-t{border:0;background:transparent;padding:8px 4px;font-size:15px}
@@ -478,13 +484,13 @@ body.arranca #login,body.arranca #app,body.arranca #tabbar{display:none!importan
 <body>
 <script>try { if (localStorage.getItem('llb_token')) document.body.classList.add('arranca'); } catch (e) {}</script>
 <div id="cargando"></div>
-<div id="splash"><div class="logo"><b>llobera boix<em class="ver">v5.4</em></b><span>& asoc.</span></div><div class="sp-bar"><i></i></div>
+<div id="splash"><div class="logo"><b>llobera boix<em class="ver">v5.5</em></b><span>& asoc.</span></div><div class="sp-bar"><i></i></div>
   <div class="sp-err" id="spErr">Está tardando más de lo normal.<br><button class="btn dark sm" onclick="location.reload()">Reintentar</button> <button class="btn sm" onclick="cerrar(true)">Entrar de nuevo</button></div></div>
 
 <!-- ============ INGRESO / REGISTRO ============ -->
 <section id="login">
   <div class="card">
-    <div class="logo"><b>llobera boix<em class="ver">v5.4</em></b><span>& asoc.</span></div>
+    <div class="logo"><b>llobera boix<em class="ver">v5.5</em></b><span>& asoc.</span></div>
     <div class="seg" id="lSeg"><button class="on" data-m="entrar">Entrar</button><button data-m="registro">Registrarme</button></div>
     <p class="muted" id="loginSub">Ingresá con tu mail y tu clave.</p>
     <div id="lNomBox" style="display:none"><label>Nombre y apellido</label><input id="lNom" autocomplete="name"></div>
@@ -501,7 +507,7 @@ body.arranca #login,body.arranca #app,body.arranca #tabbar{display:none!importan
 <!-- ============ APP ============ -->
 <div id="app">
   <aside class="side">
-    <div class="logo" onclick="ir('inicio')" title="Inicio"><b>llobera boix<em class="ver">v5.4</em></b><span>& asoc.</span></div>
+    <div class="logo" onclick="ir('inicio')" title="Inicio"><b>llobera boix<em class="ver">v5.5</em></b><span>& asoc.</span></div>
     <div id="sideNav"></div>
     <div class="grow"></div>
     <a class="drivebtn" id="driveSide" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Drive · OBRAS 2026</a>
@@ -509,7 +515,7 @@ body.arranca #login,body.arranca #app,body.arranca #tabbar{display:none!importan
   </aside>
 
   <header class="top">
-    <div class="logo" onclick="ir('inicio')"><b>llobera boix<em class="ver">v5.4</em></b><span>& asoc.</span></div>
+    <div class="logo" onclick="ir('inicio')"><b>llobera boix<em class="ver">v5.5</em></b><span>& asoc.</span></div>
     <div class="acts"><a class="btn icon" id="driveTop" target="_blank" rel="noopener" aria-label="Drive"></a><button class="ava" id="avaTop" onclick="abrirMas()"></button></div>
   </header>
 
@@ -784,7 +790,7 @@ function bienvenida() {
   cv.innerHTML = '<div class="bv-conf" id="bvConf"></div><div class="bv-card"><div class="logo"><b>llobera boix<em class="ver">v' + v + '</em></b><span>& asoc.</span></div>' +
     '<div class="bv-v">versión ' + v + '</div><h1>¡Bienvenido, ' + esc(nombreYo) + '!</h1>' +
     '<p>Arrancamos la <b>versión ' + v + '</b> de la app del estudio. Gracias por ser parte del equipo de <b>Llobera Boix</b>.</p>' +
-    '<ul><li>Nota de pedido: un solo botón <b>Compartir</b> que funciona en todos los celus</li><li>Nota de pedido: <b>texto completo</b> y <b>leer un PDF o foto</b> que se pasa solo a ítems. Cada vez que generás, sale la <b>nota siguiente</b></li><li>Presupuesto: nombre <b>FECHA_TÍTULO_RUBRO</b>, total automático, sin versiones</li><li>Registros: se pueden <b>borrar notas</b>. Listas en orden alfabético</li><li>En el celu: <b>Documentos</b> en la barra de abajo</li></ul>' +
+    '<ul><li>Documentos: <b>Exportar a PDF</b> deja solo el PDF en la obra y <b>Exportar a Docs</b> solo el Doc</li><li>Presupuesto y nota de pedido: <b>logo del estudio</b> arriba en todas las hojas</li><li>Presupuesto: botón <b>Sumar total</b> y <b>honorarios 10 %</b> (con una cruz para sacarlos)</li><li>Gremios y proveedores: se eligen fácil desde el celu y los nuevos <b>quedan en la lista</b></li><li>Obras: botón <b>Planos</b> para abrir un DWG del Drive y exportar láminas</li></ul>' +
     '<button class="btn dark" id="bvOk">Empezar</button></div>';
   document.body.appendChild(cv);
   var conf = $('bvConf'), colores = ['#d62828', '#1f5fbf', '#f2c200', '#2e9e4f', '#c8a27a', '#1d1d1b', '#8a8a8a'];
@@ -1154,18 +1160,19 @@ function modalSemanal(id, fecha) {
     '<div class="full"><label>Obra</label><select id="sObra"' + dis + '>' + optsObras(x.obra, 'Elegí la obra') + '</select></div>' +
     '<div><label>Fecha</label><input id="sFecha" type="date" value="' + esc(x.fecha) + '"' + dis + '></div>' +
     '<div><label>Hora <span class="muted">(opcional)</span></label><input id="sHora" type="time" value="' + esc(x.hora) + '"' + dis + '></div>' +
-    '<div><label>Gremio</label><select id="sGre"' + dis + '>' + opts(S.d.listas.gremios || [], x.gremio, 'Elegí el gremio') + '</select></div>' +
+    '<div><label>Gremio</label><div class="busca"><input id="sGre" value="' + esc(x.gremio) + '"' + dis + ' placeholder="Escribí, ej. Herrero" autocomplete="off"><div class="busca-l" id="sGreL"></div></div></div>' +
     '<div><label>Quién va <span class="muted">(opcional)</span></label><div class="busca"><input id="sProv" value="' + esc(x.proveedor) + '"' + dis + ' placeholder="Ej. Hernán herrero" autocomplete="off"><div class="busca-l" id="sProvL"></div></div></div>' +
     '<div class="full"><label>Qué tiene que hacer</label><textarea id="sTar"' + dis + ' placeholder="Ej. Colocar las rejas del frente">' + esc(x.tarea) + '</textarea></div>' +
     '<div class="full"><label>Quién supervisa del estudio <span class="muted">(uno o varios)</span></label>' + picks('sSup', supervisores(x), dis) + '</div></div>' +
     (id ? '<p class="muted">Cargado por ' + esc(nombre(x.creadoPor)) + (x.hecho === 'SI' ? ' · ✓ hecho' : '') + '</p>' : '') +
     pie(puede() ? '<button class="btn dark" id="sG">Guardar</button>' + (id ? '<button class="btn" id="sB">' + ic('trash', 14) + 'Borrar</button>' : '') : ''));
   picksActivar('sSup');
-  buscador($('sProv'), $('sProvL'), function () { return S.d.proveedores; });
+  buscador($('sGre'), $('sGreL'), function () { return S.d.listas.gremios || []; }, 'gremio');
+  buscador($('sProv'), $('sProvL'), function () { return S.d.proveedores; }, 'proveedor');
   if ($('sG')) $('sG').onclick = function () {
-    if (!v('sObra') || !v('sGre') || !v('sTar').trim()) return toast('Completá obra, gremio y qué tiene que hacer.');
+    if (!v('sObra') || !v('sGre').trim() || !v('sTar').trim()) return toast('Completá obra, gremio y qué tiene que hacer.');
     if (!ocupar(this)) return;
-    api('guardarSemanal', S.token, { id: id, idCliente: id ? null : idCliente, obra: v('sObra'), fecha: v('sFecha'), hora: v('sHora'), gremio: v('sGre'), proveedor: v('sProv'), tarea: v('sTar'), supervisa: picksLeer('sSup') }).then(function () { guardado(id ? 'Guardado.' : 'Cargado en la obra.'); });
+    api('guardarSemanal', S.token, { id: id, idCliente: id ? null : idCliente, obra: v('sObra'), fecha: v('sFecha'), hora: v('sHora'), gremio: v('sGre').trim(), proveedor: v('sProv'), tarea: v('sTar'), supervisa: picksLeer('sSup') }).then(function () { guardado(id ? 'Guardado.' : 'Cargado en la obra.'); });
   };
   if ($('sB')) $('sB').onclick = function () { if (window.confirm('¿Borrar?') && ocupar(this)) api('borrarSemanal', S.token, id).then(function () { guardado('Borrado.'); }); };
 }
@@ -1237,7 +1244,7 @@ function vObras() {
         '<div class="oc">' + esc(o.nombre || o.codigo) + '</div><div class="muted">' + esc(o.codigo) + (o.cliente ? ' · ' + esc(o.cliente) : '') + '</div>' +
         '<div class="muted" style="margin-top:8px">Responsable: <b>' + esc(o.responsable ? nombre(o.responsable) : 'a definir') + '</b><br>' + ab.length + ' tareas abiertas' + (ab.filter(vencida).length ? ' · <b style="color:var(--red)">' + ab.filter(vencida).length + ' vencidas</b>' : '') + '</div>' +
         '<div class="bar" style="margin:12px 0"><i style="width:' + (av || 0) + '%;background:' + col + '"></i></div>' +
-        '<div class="acts"><button class="btn dark sm" onclick="S.obraSel=\'' + esc(o.codigo) + '\';S.crono=\'obra\';ir(\'cronogramas\')">Cronograma</button>' + (puede() ? '<button class="btn sm" onclick="modalObra(\'' + esc(o.codigo) + '\')">Editar</button>' : '') + '</div></div>';
+        '<div class="acts"><button class="btn dark sm" onclick="S.obraSel=\'' + esc(o.codigo) + '\';S.crono=\'obra\';ir(\'cronogramas\')">Cronograma</button><button class="btn sm" onclick="modalPlanos(\'' + esc(o.codigo) + '\')">Planos</button>' + (puede() ? '<button class="btn sm" onclick="modalObra(\'' + esc(o.codigo) + '\')">Editar</button>' : '') + '</div></div>';
     }).join('') + '</div>' : '<div class="empty">No hay obras que coincidan.</div>');
 }
 
@@ -1451,8 +1458,10 @@ var DOC_TIPOS = {
   np: { t: 'Nota de pedido', d: 'Pedido de materiales a un proveedor. Numeración única del estudio. Se comparte desde el celu.', c: 'green', ic: 'doc' },
   presupuesto: { t: 'Presupuesto', d: 'Propuesta económica para el cliente, por gremio.', c: 'blue', ic: 'doc' },
   memo: { t: 'Memo de reunión', d: 'Memo de obra de 2 hojas: temas, trabajos, planos, decisiones y acciones.', c: 'yel', ic: 'doc' },
-  computo: { t: 'Planilla de cómputo', d: 'La planilla base de cómputo de la obra, en Sheets. Exporta a PDF.', c: 'brown', ic: 'crono' }
+  computo: { t: 'Planilla de cómputo', d: 'La planilla base de cómputo de la obra, en Sheets. Exporta a PDF.', c: 'brown', ic: 'crono' },
+  sectores: { t: 'Láminas desde planos', d: 'Elegí la obra y el plano (DWG o DXF) y sacá un sector (ej. vistas cocina) a lámina A3 con el rótulo del estudio.', c: 'red', ic: 'doc' }
 };
+var URL_SECTORES = 'https://fbedacarratz.github.io/app-llobera-boix/sectores.html';
 var DOC_PROX = ['Orden de trabajo', 'Orden de compra', 'Recibo de pago', 'Recibo de cobro', 'Certificado de obra', 'Acta'];
 var DOC_CAMPOS = {
   np: [
@@ -1473,7 +1482,7 @@ var DOC_CAMPOS = {
     ['numero', 'Presupuesto Nº', 'text', '', 'Automático'],
     ['alcance', 'Alcance de la propuesta (un punto por línea)', 'area'],
     ['items', 'Costo', 'tabla', [['concepto', 'Concepto', 3], ['importe', 'Importe $', 1]], 2],
-    ['total', 'Importe total $', 'total'], ['notaIva', 'Nota', 'text', 'Los importes indicados no incluyen IVA.'],
+    ['total', 'Importe total $', 'total'], ['honorarios', 'Honorarios del estudio', 'honor', '10'], ['notaIva', 'Nota', 'text', 'Los importes indicados no incluyen IVA.'],
     ['formaPago', 'Forma de pago', 'text'], ['plazo', 'Plazo estimado de ejecución', 'text'], ['validez', 'Validez de la propuesta', 'text', '15 días'],
     ['aclaraciones', 'Aclaraciones y observaciones', 'area'], ['firma', 'Firma', 'text', 'ARQ. LAURA LLOBERA BOIX']
   ],
@@ -1529,6 +1538,7 @@ function docLista() {
 function docBorradorClave(f) { return 'llb_doc_' + (f.id || f.tipo); }
 function docNuevo(tipo) {
   if (tipo === 'computo') return modalComputo();
+  if (tipo === 'sectores') return modalPlanos(S.obraSel || '');
   var datos = null;
   try { datos = JSON.parse(localStorage.getItem('llb_doc_' + tipo) || 'null'); } catch (e) {}
   S.dc.form = { tipo: tipo, id: null, datos: datos || {}, idCliente: uid(), borrador: !!datos };
@@ -1577,8 +1587,9 @@ function docForm() {
       else if (tipo === 'date' || tipo === 'date0') x += '<input data-k="' + k + '" type="date" value="' + esc(val) + '">';
       else if (tipo === 'prov') x += '<div class="busca"><input data-k="' + k + '" id="dcProv" value="' + esc(val) + '" autocomplete="off"><div class="busca-l" id="dcProvL"></div></div>';
       else if (tipo === 'pedido') x += '<div class="busca"><input data-k="' + k + '" id="dcPed" value="' + esc(val) + '" autocomplete="off" placeholder="Escribí para buscar (gremio o proveedor)"><div class="busca-l" id="dcPedL"></div></div>';
-      else if (tipo === 'gremio') x += '<input data-k="' + k + '" list="dcGremios" value="' + esc(val) + '" placeholder="Ej. Albañilería"><datalist id="dcGremios">' + (S.d.listas.gremios || []).map(function (g) { return '<option value="' + esc(g) + '">'; }).join('') + '</datalist>';
-      else if (tipo === 'total') x += '<input data-k="' + k + '" value="' + esc(val) + '" inputmode="decimal" placeholder="Se calcula solo con los ítems">';
+      else if (tipo === 'gremio') x += '<div class="busca"><input data-k="' + k + '" id="dcGre" value="' + esc(val) + '" autocomplete="off" placeholder="Escribí para buscar, ej. Albañil"><div class="busca-l" id="dcGreL"></div></div>';
+      else if (tipo === 'total') x += '<div class="dc-total"><input data-k="' + k + '" value="' + esc(val) + '" inputmode="decimal" placeholder="Tocá Sumar total"><button type="button" class="btn dark" onclick="docSumar(true)">Sumar total</button></div>';
+      else if (tipo === 'honor') x += '<div id="dcHonor">' + docHonorHtml(val) + '</div>';
       else x += '<input data-k="' + k + '" value="' + esc(val) + '"' + (c[4] ? ' placeholder="' + esc(c[4]) + '"' : '') + '>';
       x += '</div>';
     }
@@ -1591,11 +1602,12 @@ function docForm() {
   h += '</div><div id="dcRes"></div><div class="dc-bar">' + botones + (f.resultado && !np ? '<button class="btn" onclick="docVolver()">Listo</button>' : '') + '</div></div>';
   $('vista').innerHTML = h;
   Array.prototype.forEach.call(document.querySelectorAll('.dc-form textarea'), function (ta) { ajustarAlto(ta); });
-  if ($('dcProv')) buscador($('dcProv'), $('dcProvL'), function () { return S.d.proveedores; });
+  if ($('dcProv')) buscador($('dcProv'), $('dcProvL'), function () { return S.d.proveedores; }, 'proveedor');
+  if ($('dcGre')) buscador($('dcGre'), $('dcGreL'), function () { return S.d.listas.gremios || []; }, 'gremio');
   if ($('dcPed')) buscador($('dcPed'), $('dcPedL'), function () {
     var vistos = {}; return (S.d.listas.gremios || []).concat(S.d.proveedores || []).filter(function (n) { var k = String(n).toLowerCase(); if (vistos[k]) return false; vistos[k] = 1; return true; })
       .sort(function (a, b) { return String(a).localeCompare(String(b), 'es', { sensitivity: 'base' }); });
-  }, true);
+  }, 'gremio');
   var form = $('vista').querySelector('.dc-form');
   form.addEventListener('input', function (e) {
     if (e.target.dataset && e.target.dataset.c) { docFilaAuto(e.target); if (e.target.dataset.c === 'importe') docSumar(); }
@@ -1687,13 +1699,21 @@ function docGuardarBorrador() {
   try { localStorage.setItem(docBorradorClave(f), JSON.stringify(f.datos)); } catch (e) {}
 }
 function numeroAR(s) { s = String(s || '').replace(/[^\d,.-]/g, ''); if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/[.,](?=\d{3}(\D|$))/g, ''); var n = parseFloat(s); return isNaN(n) ? 0 : n; }
-/* Total del presupuesto: se calcula solo cada vez que cambia un importe. */
-function docSumar() {
+/* Total del presupuesto: se calcula solo cada vez que cambia un importe, y con el botón "Sumar total" (boton = true avisa el resultado). */
+function docSumar(boton) {
   var el = document.querySelector('[data-k=total]'); if (!el) return;
   var tot = 0, hay = false;
   Array.prototype.forEach.call(document.querySelectorAll('.dc-filas [data-c=importe]'), function (i) { if (i.value.trim()) { hay = true; tot += numeroAR(i.value); } });
   if (hay) el.value = tot.toLocaleString('es-AR', { minimumFractionDigits: tot % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  if (boton) { if (hay) { toast('Total: $ ' + el.value); docGuardarBorrador(); } else toast('Cargá los importes en Costo para sumarlos.'); }
 }
+/* Honorarios del presupuesto: salen siempre (10 %), con una cruz para sacarlos si hace falta ('NO'). */
+function docHonorHtml(val) {
+  if (String(val).toUpperCase() === 'NO') return '<input type="hidden" data-k="honorarios" value="NO"><button type="button" class="btn sm" onclick="docHonor(true)">+ Agregar honorarios (10 %)</button>';
+  return '<div class="dc-total"><input data-k="honorarios" value="' + esc(val || '10') + '" inputmode="decimal" style="max-width:90px"><span class="muted">% · no incluidos en los costos</span>' +
+    '<button type="button" class="x" onclick="docHonor(false)" aria-label="Sacar honorarios" title="Sacar honorarios">×</button></div>';
+}
+function docHonor(on) { var c = $('dcHonor'); if (!c) return; c.innerHTML = docHonorHtml(on ? '10' : 'NO'); docGuardarBorrador(); }
 function docVaciar() {
   var f = S.dc.form;
   if (!window.confirm('¿Borrar lo escrito y empezar de cero?')) return;
@@ -1744,10 +1764,10 @@ function docMostrarRes(r) {
     $('dcShare').onclick = function () { docCompartir(this); };
     docPrepararArchivo();
   } else {
-    $('dcRes').innerHTML = '<div class="rg-msg ok">✓ <b>' + esc(r.nombre) + '</b><div class="rg-doc">' +
-      '<a class="btn sm" href="' + esc(r.doc) + '" target="_blank" rel="noopener">' + ic('doc', 14) + 'Abrir en Docs</a>' +
-      (r.pdf ? '<a class="btn sm" href="' + esc(r.pdf) + '" target="_blank" rel="noopener">' + ic('ext', 14) + 'Abrir PDF</a>' : '') +
-      '<button class="btn sm dark" id="dcPdfDocs">PDF desde Docs (con retoques)</button><button class="btn sm" onclick="S.dc.form=null;docNuevo(\'' + f.tipo + '\')">Hacer otro</button></div>' +
+    $('dcRes').innerHTML = '<div class="rg-msg ok">✓ <b>' + esc(r.nombre) + (r.pdf ? '.pdf' : '') + '</b><div class="rg-doc">' +
+      (r.pdf ? '<a class="btn sm dark" href="' + esc(r.pdf) + '" target="_blank" rel="noopener">' + ic('ext', 14) + 'Abrir PDF</a>' : '') +
+      '<a class="btn sm" href="' + esc(r.doc) + '" target="_blank" rel="noopener">' + ic('doc', 14) + (r.pdf ? 'Retocar en Docs' : 'Abrir en Docs') + '</a>' +
+      '<button class="btn sm' + (r.pdf ? '' : ' dark') + '" id="dcPdfDocs">PDF desde Docs (con retoques)</button><button class="btn sm" onclick="S.dc.form=null;docNuevo(\'' + f.tipo + '\')">Hacer otro</button></div>' +
       '<div class="muted" style="margin-top:6px">¿Lo retocaste a mano en Docs? Tocá <b>PDF desde Docs</b>: sale el PDF tal cual quedó.' + (f.tipo === 'presupuesto' ? ' Si exportás de nuevo hoy con el mismo título, <b>se reemplaza</b>; otro día sale un archivo nuevo.' : '') + '</div></div>';
   }
   if ($('dcPdfDocs')) $('dcPdfDocs').onclick = function () {
@@ -1856,6 +1876,64 @@ function modalComputo() {
       $('cmRes').innerHTML = '<div class="rg-msg ok">✓ <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nombre) + '</a> · <a href="' + esc(r.planilla) + '" target="_blank" rel="noopener">planilla</a></div>';
     }, function (e) { liberarBotones(); $('cmRes').innerHTML = '<div class="rg-msg err">' + esc(e.message) + '</div>'; });
   };
+}
+
+/* ---------- PLANOS: DWG/DXF de la obra → página de láminas ----------
+ * La página (sectores.html, en GitHub) arma la lámina en el navegador. La app le pasa el archivo del Drive.
+ */
+function modalPlanos(codigo) {
+  abrirModal('<div class="eyebrow">LÁMINAS DESDE PLANOS</div><p class="muted">Elegí la obra y el plano. Se abre la página de láminas con el plano cargado: ahí elegís el sector y las vistas, y bajás o compartís el PDF.</p>' +
+    '<label>Obra</label><select id="plObra">' + optsObras(codigo || '', 'Elegí la obra') + '</select><div id="plLista" class="list" style="margin-top:12px"></div>' +
+    pie('<button class="btn" onclick="window.open(URL_SECTORES,\'_blank\')">Abrir la página sin plano</button>'));
+  $('plObra').onchange = function () { S.obraSel = this.value; planosLista(this.value); };
+  if (codigo) planosLista(codigo);
+}
+function planosLista(codigo) {
+  var c = $('plLista'); if (!c) return;
+  if (!codigo) { c.innerHTML = ''; return; }
+  c.innerHTML = '<div class="empty">Buscando planos en el Drive…</div>';
+  srv('planosObra', codigo).then(function (arr) {
+    if (!$('plLista') || $('plObra').value !== codigo) return;
+    S.planos = arr;
+    c.innerHTML = arr.length ? arr.map(function (p, i) {
+      return '<div class="task" onclick="planoAbrir(' + i + ')"><div class="tx"><div class="tt">' + esc(p.nombre) + '</div><div class="tm">' + esc(p.carpeta || 'carpeta de la obra') + ' · ' + (p.tam / 1048576).toFixed(1).replace('.', ',') + ' MB · ' + esc(p.fecha) + '</div></div></div>';
+    }).join('') : '<div class="empty">No hay DWG ni DXF en la carpeta de esta obra (las carpetas ANTERIORES no se miran).</div>';
+  }, function (e) { if ($('plLista')) c.innerHTML = '<div class="rg-msg err">' + esc(e.message) + '</div>'; });
+}
+function planoAbrir(i) {
+  var p = S.planos[i], codigo = $('plObra').value, o = S.d.obras.find(function (x) { return x.codigo === codigo; }) || {};
+  if (p.tam > 80 * 1048576) return toast('Ese plano pesa demasiado para el celular.');
+  // la ventana se abre YA (en el toque), si no el celular la bloquea
+  var w = null; try { w = window.open(URL_SECTORES, '_blank'); } catch (e) {}
+  if (!w) return toast('El navegador bloqueó la ventana. Permití las ventanas emergentes y probá de nuevo.');
+  var c = $('plLista');
+  var aviso = function (t, err) { if (c) c.innerHTML = '<div class="rg-msg ' + (err ? 'err' : 'ok') + '">' + t + '</div>'; };
+  aviso('Bajando ' + esc(p.nombre) + ' del Drive…');
+  var partes = [], bajar = function (k) {
+    return srv('planoParte', p.id, k).then(function (r) {
+      var bin = atob(r.b64), u = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
+      partes.push(u);
+      aviso('Bajando ' + esc(p.nombre) + '… ' + Math.round(100 * (k + 1) / r.partes) + '%');
+      return k + 1 < r.partes ? bajar(k + 1) : r.tam;
+    });
+  };
+  bajar(0).then(function (tam) {
+    var buf = new Uint8Array(tam), pos = 0;
+    partes.forEach(function (u) { buf.set(u, pos); pos += u.length; });
+    var msg = { t: 'llb-archivo', nombre: p.nombre, obra: o.nombre || codigo, codigo: codigo, buf: buf.buffer };
+    var listo = false, intentos = 0;
+    var oir = function (ev) { if (ev.data && ev.data.t === 'llb-recibido') { listo = true; window.removeEventListener('message', oir); aviso('✓ Plano abierto en la página de láminas.'); } };
+    window.addEventListener('message', oir);
+    var mandar = function () {
+      if (listo) return;
+      if (w.closed) return aviso('Se cerró la página de láminas.', true);
+      if (intentos++ > 60) return aviso('La página de láminas no respondió. Probá de nuevo.', true);
+      try { w.postMessage(msg, 'https://fbedacarratz.github.io'); } catch (e) {}
+      setTimeout(mandar, 1500);
+    };
+    mandar();
+  }, function (e) { aviso(esc(e.message), true); try { w.close(); } catch (x) {} });
 }
 
 /* ---------- almacenamiento en el celular (IndexedDB) ----------
@@ -2346,30 +2424,65 @@ function modalEtapa(id) {
     '<div><label>Avance %</label><input id="cAv" type="number" min="0" max="100" value="' + esc(e.avance) + '"' + dis + '></div>' +
     '<div><label>Orden</label><input id="cOrd" value="' + esc(e.orden) + '"' + dis + ' placeholder="1, 2, 3…"></div></div>' +
     pie(puede() ? '<button class="btn dark" id="cG">Guardar</button>' + (id ? '<button class="btn" id="cB">Borrar</button>' : '') : ''));
-  buscador($('cProv'), $('cProvL'), function () { return S.d.proveedores; });
+  buscador($('cProv'), $('cProvL'), function () { return S.d.proveedores; }, 'proveedor');
   picksActivar('cResp');
   if ($('cG')) $('cG').onclick = function () { if (!ocupar(this)) return; api('guardarEtapa', S.token, { id: id, obra: e.obra, etapa: v('cEt'), inicio: v('cIni'), fin: v('cFin'), responsables: picksLeer('cResp'), proveedor: v('cProv'), avance: v('cAv'), orden: v('cOrd') }).then(function () { guardado(); }); };
   if ($('cB')) $('cB').onclick = function () { if (window.confirm('¿Borrar esta etapa?') && ocupar(this)) api('borrarEtapa', S.token, id).then(function () { guardado('Etapa borrada.'); }); };
 }
 /* buscador que filtra mientras escribís */
-function buscador(input, caja, listaFn, nuevoTxt) {
+/* Buscador con lista (proveedores / gremios). v5.5: anda bien con el dedo en cualquier celu (Galaxy A2 incluido):
+ * se elige con un toque (click), la lista no se cierra mientras se la está tocando o deslizando,
+ * y "+ Sumar …" guarda el nombre nuevo en la lista del estudio (queda para todos). tipo: 'proveedor' | 'gremio'. */
+function buscador(input, caja, listaFn, tipo) {
   if (!input || input.disabled) return;
+  tipo = tipo || 'proveedor';
+  var tocando = false, silencio = false;
   function sinTilde(x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function mostrar() {
-    var q = sinTilde(input.value.trim()), l = listaFn();
-    var res = l.filter(function (n) { return !q || sinTilde(n).indexOf(q) >= 0; }).sort(function (a, b) { return (sinTilde(a).indexOf(q) !== 0) - (sinTilde(b).indexOf(q) !== 0) || a.localeCompare(b); }).slice(0, 40);
+    if (silencio) return;
+    var txt = input.value.trim(), q = sinTilde(txt), l = listaFn() || [];
+    var res = l.filter(function (n) { return !q || sinTilde(n).indexOf(q) >= 0; }).sort(function (a, b) { return (sinTilde(a).indexOf(q) !== 0) - (sinTilde(b).indexOf(q) !== 0) || String(a).localeCompare(String(b), 'es', { sensitivity: 'base' }); }).slice(0, 40);
     var exacto = l.some(function (n) { return sinTilde(n) === q; });
-    caja.innerHTML = res.map(function (n) { return '<div class="op">' + esc(n) + '</div>'; }).join('') +
-      (q && !exacto ? '<div class="op nuevo">' + (nuevoTxt ? 'Dejar «' + esc(input.value.trim()) + '» escrito así' : '+ Sumar «' + esc(input.value.trim()) + '» como proveedor nuevo') + '</div>' : '') +
-      (!res.length && !q ? '<div class="op vacio">Sin proveedores</div>' : '');
+    caja.innerHTML = res.map(function (n) { return '<div class="op" data-v="' + esc(n) + '">' + esc(n) + '</div>'; }).join('') +
+      (q && !exacto ? '<div class="op nuevo">+ Sumar «' + esc(txt) + '» como ' + (tipo === 'gremio' ? 'gremio' : 'proveedor') + ' nuevo</div>' : '') +
+      (!res.length && !q ? '<div class="op vacio">Escribí para buscar</div>' : '');
     caja.style.display = 'block';
-    Array.prototype.forEach.call(caja.querySelectorAll('.op'), function (o) {
-      o.onmousedown = function (ev) { ev.preventDefault(); if (!o.classList.contains('nuevo') && !o.classList.contains('vacio')) input.value = o.textContent; caja.style.display = 'none'; };
-    });
   }
+  function elegir(o) {
+    if (o.classList.contains('vacio')) return;
+    var n = o.classList.contains('nuevo') ? input.value.trim().replace(/\s+/g, ' ') : o.getAttribute('data-v');
+    if (o.classList.contains('nuevo')) sumarALista(tipo, n);
+    input.value = n;
+    caja.style.display = 'none'; tocando = false;
+    silencio = true; input.dispatchEvent(new Event('input', { bubbles: true })); silencio = false;   // guarda el borrador
+  }
+  caja.addEventListener('mousedown', function (ev) { ev.preventDefault(); });        // PC: no se pierde el foco al hacer clic
+  caja.addEventListener('touchstart', function () { tocando = true; }, { passive: true });
+  caja.addEventListener('click', function (ev) { var o = ev.target.closest && ev.target.closest('.op'); if (o) elegir(o); });
   input.addEventListener('focus', mostrar);
+  input.addEventListener('click', mostrar);             // tocar el campo de nuevo vuelve a abrir la lista
   input.addEventListener('input', mostrar);
-  input.addEventListener('blur', function () { setTimeout(function () { caja.style.display = 'none'; }, 150); });
+  input.addEventListener('blur', function () { setTimeout(function () { if (!tocando) caja.style.display = 'none'; }, 300); });
+  caja._cerrar = function () { tocando = false; caja.style.display = 'none'; };
+}
+/* Un toque fuera de cualquier buscador lo cierra. */
+document.addEventListener('touchstart', function (ev) {
+  Array.prototype.forEach.call(document.querySelectorAll('.busca-l'), function (c) {
+    if (c.style.display === 'block' && !c.parentNode.contains(ev.target) && c._cerrar) c._cerrar();
+  });
+}, { passive: true });
+/* Suma un gremio o proveedor a la lista del estudio: aparece enseguida acá y queda guardado para todos. */
+function sumarALista(tipo, nombre) {
+  nombre = String(nombre || '').trim(); if (!nombre) return;
+  var lista = tipo === 'gremio' ? (S.d.listas.gremios = S.d.listas.gremios || []) : (S.d.proveedores = S.d.proveedores || []);
+  if (!lista.some(function (n) { return String(n).toLowerCase() === nombre.toLowerCase(); })) {
+    lista.push(nombre); lista.sort(function (a, b) { return String(a).localeCompare(String(b), 'es', { sensitivity: 'base' }); });
+  }
+  srv('sumarALista', tipo, nombre).then(function (r) {
+    if (r && r.gremios) S.d.listas.gremios = r.gremios;
+    if (r && r.proveedores) S.d.proveedores = r.proveedores;
+    toast('«' + nombre + '» sumado a ' + (tipo === 'gremio' ? 'gremios' : 'proveedores') + '.');
+  }, function (e) { toast('No se pudo sumar a la lista: ' + e.message); });
 }
 
 function modalObra(cod) {
